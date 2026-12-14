@@ -18,7 +18,9 @@ body:has(#recent-posts) #aside-content .card-tags {
 /* 内容区默认折叠 */
 body:has(#recent-posts) .card-categories .card-category-list,
 body:has(#recent-posts) .card-archives .card-archive-list,
-body:has(#recent-posts) .card-tags .card-tag-cloud {
+body:has(#recent-posts) .card-tags .card-tag-cloud,
+body:has(#recent-posts) .card-recent-post .aside-list,
+body:has(#recent-posts) .card-tutorials #aside-tutorial-list {
   max-height: 0;
   opacity: 0;
   margin-top: 0 !important;
@@ -29,14 +31,18 @@ body:has(#recent-posts) .card-tags .card-tag-cloud {
 /* 标题区添加可展开提示（下拉箭头） */
 body:has(#recent-posts) .card-categories > .item-headline,
 body:has(#recent-posts) .card-archives > .item-headline,
-body:has(#recent-posts) .card-tags > .item-headline {
+body:has(#recent-posts) .card-tags > .item-headline,
+body:has(#recent-posts) .card-recent-post > .item-headline,
+body:has(#recent-posts) .card-tutorials > .item-headline {
   cursor: pointer;
   position: relative;
 }
 
 body:has(#recent-posts) .card-categories > .item-headline::after,
 body:has(#recent-posts) .card-archives > .item-headline::after,
-body:has(#recent-posts) .card-tags > .item-headline::after {
+body:has(#recent-posts) .card-tags > .item-headline::after,
+body:has(#recent-posts) .card-recent-post > .item-headline::after,
+body:has(#recent-posts) .card-tutorials > .item-headline::after {
   content: '\f078'; /* fas fa-chevron-down */
   font-family: 'Font Awesome 6 Free', 'Font Awesome 5 Free', 'FontAwesome';
   font-weight: 900;
@@ -52,7 +58,9 @@ body:has(#recent-posts) .card-tags > .item-headline::after {
 /* hover 时展开内容区 */
 body:has(#recent-posts) .card-categories:hover .card-category-list,
 body:has(#recent-posts) .card-archives:hover .card-archive-list,
-body:has(#recent-posts) .card-tags:hover .card-tag-cloud {
+body:has(#recent-posts) .card-tags:hover .card-tag-cloud,
+body:has(#recent-posts) .card-recent-post:hover .aside-list,
+body:has(#recent-posts) .card-tutorials:hover #aside-tutorial-list {
   max-height: 800px;
   opacity: 1;
   margin-top: 8px !important;
@@ -62,7 +70,9 @@ body:has(#recent-posts) .card-tags:hover .card-tag-cloud {
 /* hover 时箭头翻转，并高亮 */
 body:has(#recent-posts) .card-categories:hover > .item-headline::after,
 body:has(#recent-posts) .card-archives:hover > .item-headline::after,
-body:has(#recent-posts) .card-tags:hover > .item-headline::after {
+body:has(#recent-posts) .card-tags:hover > .item-headline::after,
+body:has(#recent-posts) .card-recent-post:hover > .item-headline::after,
+body:has(#recent-posts) .card-tutorials:hover > .item-headline::after {
   transform: translateY(-50%) rotate(180deg);
   color: var(--dopamine-blue, #2d9cdb);
 }
@@ -71,7 +81,9 @@ body:has(#recent-posts) .card-tags:hover > .item-headline::after {
 @media (max-width: 768px) {
   body:has(#recent-posts) .card-categories > .item-headline:active ~ .card-category-list,
   body:has(#recent-posts) .card-archives > .item-headline:active ~ .card-archive-list,
-  body:has(#recent-posts) .card-tags > .item-headline:active ~ .card-tag-cloud {
+  body:has(#recent-posts) .card-tags > .item-headline:active ~ .card-tag-cloud,
+  body:has(#recent-posts) .card-recent-post > .item-headline:active ~ .aside-list,
+  body:has(#recent-posts) .card-tutorials > .item-headline:active ~ #aside-tutorial-list {
     max-height: 800px;
     opacity: 1;
     margin-top: 8px !important;
