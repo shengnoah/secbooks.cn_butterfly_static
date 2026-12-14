@@ -1,14 +1,14 @@
 /**
  * 一键隐藏侧边栏（左右栏同时隐藏）
- * - 点击按钮切换 html.hide-aside
- * - 状态持久化到 localStorage('lua-hide-aside')
+ * - 复用主题自带的 hide-aside class 与 aside-status 存储机制
+ * - 与主题右下角自带的「单栏/双栏切换」按钮状态完全同步
  * - 兼容 pjax：pjax 完成后重新绑定按钮
  */
 (function () {
   'use strict'
 
-  var STORAGE_KEY = 'lua-hide-aside'
   var CLASS_NAME = 'hide-aside'
+  var STORAGE_KEY = 'aside-status' // 与主题 hideAsideBtn 共用，保证两个按钮状态一致
 
   function isHidden() {
     return document.documentElement.classList.contains(CLASS_NAME)
@@ -27,7 +27,8 @@
     var next = !isHidden()
     applyState(next)
     try {
-      localStorage.setItem(STORAGE_KEY, next ? '1' : '0')
+      // 与主题 saveToLocal.set('aside-status', ...) 保持同样的 key 与语义
+      localStorage.setItem(STORAGE_KEY, next ? 'hide' : 'show')
     } catch (e) {}
   }
 
@@ -41,14 +42,8 @@
   }
 
   function init() {
-    // 恢复持久化状态
-    var saved = null
-    try {
-      saved = localStorage.getItem(STORAGE_KEY)
-    } catch (e) {}
-    if (saved === '1') {
-      applyState(true)
-    }
+    // 状态恢复由主题头部内联脚本完成（读取 aside-status 并加 hide-aside）
+    // 这里只需绑定按钮即可
     bind()
   }
 
