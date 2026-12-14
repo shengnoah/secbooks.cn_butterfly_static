@@ -9,6 +9,13 @@ html.lua-hide-aside .layout > .aside-content {
   display: none !important;
 }
 
+/* 宽屏：边栏隐藏后，让主内容居中（保持原宽度，两侧对称留白） */
+@media (min-width: 900px) {
+  html.lua-hide-aside .layout {
+    justify-content: center;
+  }
+}
+
 /* ===== 拉伸：内容铺满 100%（独立动作，与边栏隐藏无关） ===== */
 @media (min-width: 900px) {
   html.lua-fullwidth .layout > div:first-child {
