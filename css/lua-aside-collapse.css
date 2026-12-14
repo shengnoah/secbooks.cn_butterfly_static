@@ -1,0 +1,79 @@
+/**
+ * 首页侧边栏「分类 / 归档 / 标签」卡片折叠显示
+ * - 首页打开时只显示卡片标题，内容区折叠
+ * - 鼠标悬停在卡片上时展开内容区
+ * - 仅作用于首页（通过 #recent-posts 识别），不影响文章页 / 归档页 / 标签页 / 分类页
+ */
+
+/* 仅首页生效 */
+body:has(#recent-posts) #aside-content-left .card-categories,
+body:has(#recent-posts) #aside-content-right .card-archives,
+body:has(#recent-posts) #aside-content-right .card-tags,
+body:has(#recent-posts) #aside-content .card-categories,
+body:has(#recent-posts) #aside-content .card-archives,
+body:has(#recent-posts) #aside-content .card-tags {
+  position: relative;
+}
+
+/* 内容区默认折叠 */
+body:has(#recent-posts) .card-categories .card-category-list,
+body:has(#recent-posts) .card-archives .card-archive-list,
+body:has(#recent-posts) .card-tags .card-tag-cloud {
+  max-height: 0;
+  opacity: 0;
+  margin-top: 0 !important;
+  overflow: hidden;
+  transition: max-height 0.4s ease, opacity 0.3s ease, margin-top 0.4s ease;
+}
+
+/* 标题区添加可展开提示（下拉箭头） */
+body:has(#recent-posts) .card-categories > .item-headline,
+body:has(#recent-posts) .card-archives > .item-headline,
+body:has(#recent-posts) .card-tags > .item-headline {
+  cursor: pointer;
+  position: relative;
+}
+
+body:has(#recent-posts) .card-categories > .item-headline::after,
+body:has(#recent-posts) .card-archives > .item-headline::after,
+body:has(#recent-posts) .card-tags > .item-headline::after {
+  content: '\f078'; /* fas fa-chevron-down */
+  font-family: 'Font Awesome 6 Free', 'Font Awesome 5 Free', 'FontAwesome';
+  font-weight: 900;
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.75em;
+  color: var(--dopamine-muted, #8a93a6);
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+/* hover 时展开内容区 */
+body:has(#recent-posts) .card-categories:hover .card-category-list,
+body:has(#recent-posts) .card-archives:hover .card-archive-list,
+body:has(#recent-posts) .card-tags:hover .card-tag-cloud {
+  max-height: 800px;
+  opacity: 1;
+  margin-top: 8px !important;
+  transition: max-height 0.5s ease, opacity 0.3s ease 0.1s, margin-top 0.4s ease;
+}
+
+/* hover 时箭头翻转，并高亮 */
+body:has(#recent-posts) .card-categories:hover > .item-headline::after,
+body:has(#recent-posts) .card-archives:hover > .item-headline::after,
+body:has(#recent-posts) .card-tags:hover > .item-headline::after {
+  transform: translateY(-50%) rotate(180deg);
+  color: var(--dopamine-blue, #2d9cdb);
+}
+
+/* 窄屏（移动端）下保持折叠可用性：点击标题也可展开，避免触屏无 hover */
+@media (max-width: 768px) {
+  body:has(#recent-posts) .card-categories > .item-headline:active ~ .card-category-list,
+  body:has(#recent-posts) .card-archives > .item-headline:active ~ .card-archive-list,
+  body:has(#recent-posts) .card-tags > .item-headline:active ~ .card-tag-cloud {
+    max-height: 800px;
+    opacity: 1;
+    margin-top: 8px !important;
+  }
+}
