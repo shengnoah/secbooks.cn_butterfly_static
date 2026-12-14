@@ -1,29 +1,36 @@
 /**
- * 一键隐藏侧边栏（左右栏同时隐藏，内容铺满）
- * - 点击悬浮按钮切换 html.lua-hide-aside 状态
- * - 使用独立 class，不依赖主题 hide-aside（该 class 被项目 common.styl 改造过，语义已变）
- * - 状态持久化到 localStorage
+ * 侧边栏控制样式
+ * - lua-hide-aside：隐藏左右边栏，内容默认居中 80%
+ * - lua-fullwidth：在边栏隐藏时，内容铺满 100%
  */
 
-/* ===== 隐藏侧边栏 + 内容铺满 ===== */
+/* ===== 隐藏侧边栏 ===== */
 html.lua-hide-aside .layout > .aside-content {
   display: none !important;
 }
 
-/* 宽屏：内容铺满，不再 80% 居中 */
+/* 宽屏：隐藏边栏后内容居中 80% */
 @media (min-width: 900px) {
   html.lua-hide-aside .layout {
     justify-content: center;
 
     > div:first-child {
+      width: 80% !important;
+      flex: 0 0 80%;
+    }
+  }
+
+  /* 叠加拉伸：内容铺满 100% */
+  html.lua-hide-aside.lua-fullwidth .layout {
+    > div:first-child {
       width: 100% !important;
-      max-width: 1400px;
       flex: 1 1 100%;
+      max-width: 1400px;
     }
   }
 }
 
-/* ===== 悬浮按钮 ===== */
+/* ===== 悬浮按钮（隐藏/显示侧边栏） ===== */
 #lua-hide-left-btn {
   position: fixed;
   right: 24px;
