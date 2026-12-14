@@ -1,0 +1,66 @@
+/**
+ * 一键隐藏左边栏
+ * - 点击悬浮按钮切换 html.hide-aside-left 状态
+ * - 隐藏左栏时主内容区自动扩展
+ * - 状态持久化到 localStorage
+ */
+
+/* ===== 隐藏左栏时的布局 ===== */
+html.hide-aside-left .layout > .aside-left {
+  display: none !important;
+}
+
+/* 隐藏左栏后，主内容区扩展（仅宽屏，窄屏本就是单列） */
+@media (min-width: 900px) {
+  html.hide-aside-left .layout {
+    /* 让主内容占满左栏腾出的空间 */
+    > div:first-child {
+      flex: 1;
+      max-width: 100%;
+    }
+  }
+}
+
+/* ===== 悬浮按钮 ===== */
+#lua-hide-left-btn {
+  position: fixed;
+  right: 24px;
+  bottom: 96px;
+  z-index: 1000;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--dopamine-border, rgba(45, 156, 219, 0.2));
+  background: var(--card-bg, #fff);
+  color: var(--font-color, #4c4948);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  box-shadow: 0 2px 12px rgba(45, 156, 219, 0.12);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#lua-hide-left-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(45, 156, 219, 0.22);
+  color: var(--dopamine-blue, #2d9cdb);
+  border-color: var(--dopamine-blue, #2d9cdb);
+}
+
+/* 激活态（左栏已隐藏）：按钮高亮 */
+html.hide-aside-left #lua-hide-left-btn {
+  color: #fff;
+  background: var(--dopamine-blue, #2d9cdb);
+  border-color: var(--dopamine-blue, #2d9cdb);
+}
+
+/* 窄屏下把按钮上移，避开 rightside 区 */
+@media (max-width: 768px) {
+  #lua-hide-left-btn {
+    right: 16px;
+    bottom: 80px;
+  }
+}
