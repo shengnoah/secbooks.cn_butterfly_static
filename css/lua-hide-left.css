@@ -1,23 +1,17 @@
 /**
- * 一键隐藏左边栏
- * - 点击悬浮按钮切换 html.hide-aside-left 状态
- * - 隐藏左栏时主内容区自动扩展
+ * 一键隐藏侧边栏（左右栏同时隐藏）
+ * - 点击悬浮按钮切换 html.hide-aside 状态
+ * - 隐藏后主内容区自动扩展（复用主题自带 hide-aside 布局规则）
  * - 状态持久化到 localStorage
  */
 
-/* ===== 隐藏左栏时的布局 ===== */
-html.hide-aside-left .layout > .aside-left {
-  display: none !important;
-}
+/* ===== 隐藏侧边栏时的布局（宽屏：复用主题 hide-aside 规则） ===== */
+/* 主题 aside.styl 已有：html.hide-aside .layout > .aside-content { display:none } 主内容占 80% */
 
-/* 隐藏左栏后，主内容区扩展（仅宽屏，窄屏本就是单列） */
-@media (min-width: 900px) {
-  html.hide-aside-left .layout {
-    /* 让主内容占满左栏腾出的空间 */
-    > div:first-child {
-      flex: 1;
-      max-width: 100%;
-    }
+/* 窄屏下也要隐藏侧边栏（主题原规则只在 minWidth900 生效） */
+@media (max-width: 899px) {
+  html.hide-aside .layout > .aside-content {
+    display: none !important;
   }
 }
 
@@ -50,8 +44,8 @@ html.hide-aside-left .layout > .aside-left {
   border-color: var(--dopamine-blue, #2d9cdb);
 }
 
-/* 激活态（左栏已隐藏）：按钮高亮 */
-html.hide-aside-left #lua-hide-left-btn {
+/* 激活态（侧边栏已隐藏）：按钮高亮 */
+html.hide-aside #lua-hide-left-btn {
   color: #fff;
   background: var(--dopamine-blue, #2d9cdb);
   border-color: var(--dopamine-blue, #2d9cdb);

@@ -1,14 +1,14 @@
 /**
- * 一键隐藏左边栏
- * - 点击按钮切换 html.hide-aside-left
- * - 状态持久化到 localStorage('lua-hide-left')
+ * 一键隐藏侧边栏（左右栏同时隐藏）
+ * - 点击按钮切换 html.hide-aside
+ * - 状态持久化到 localStorage('lua-hide-aside')
  * - 兼容 pjax：pjax 完成后重新绑定按钮
  */
 (function () {
   'use strict'
 
-  var STORAGE_KEY = 'lua-hide-left'
-  var CLASS_NAME = 'hide-aside-left'
+  var STORAGE_KEY = 'lua-hide-aside'
+  var CLASS_NAME = 'hide-aside'
 
   function isHidden() {
     return document.documentElement.classList.contains(CLASS_NAME)
@@ -35,8 +35,8 @@
     var btn = document.getElementById('lua-hide-left-btn')
     if (!btn) return
     // 避免重复绑定
-    if (btn.__luaHideLeftBound) return
-    btn.__luaHideLeftBound = true
+    if (btn.__luaHideAsideBound) return
+    btn.__luaHideAsideBound = true
     btn.addEventListener('click', toggle)
   }
 
