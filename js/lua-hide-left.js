@@ -1,11 +1,11 @@
 /**
- * 侧边栏控制
- * 1) #lua-hide-left-btn（右下角圆形）：隐藏/显示左右边栏
+ * 侧边栏控制（一个按钮只做一个动作）
+ * 1) #lua-hide-left-btn（右下角圆形）：只隐藏/显示左右边栏，不改内容宽度
  *    - 切换 html.lua-hide-aside，持久化 localStorage('lua-hide-aside')
- *    - 隐藏后内容默认居中 80%，可配合拉伸按钮铺满
- * 2) #hide-aside-btn（右侧设置区「单栏和双栏切换」）：拉伸/还原内容宽度
- *    - 仅在边栏已隐藏（lua-hide-aside 存在）时生效
+ *    - 隐藏后内容保持原宽度（边栏位置留空）
+ * 2) #hide-aside-btn（右侧设置区「单栏和双栏切换」）：只控制内容铺满/还原
  *    - 切换 html.lua-fullwidth，持久化 localStorage('lua-fullwidth')
+ *    - 独立于边栏状态，任何时候都可拉伸
  *    - 阻止主题默认的 hide-aside toggle（该 class 在本项目语义已变）
  * - 兼容 pjax
  */
@@ -41,9 +41,8 @@
     setStore(HIDE_KEY, next)
   }
 
-  // 2) 拉伸/还原内容宽度（仅边栏隐藏时生效）
+  // 2) 拉伸/还原内容宽度（独立动作，与边栏隐藏无关）
   function toggleFull() {
-    if (!has(HIDE_CLASS)) return // 边栏未隐藏时不处理
     var next = !has(FULL_CLASS)
     setClass(FULL_CLASS, next)
     setStore(FULL_KEY, next)
