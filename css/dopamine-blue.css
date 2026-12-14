@@ -366,7 +366,7 @@ blockquote {
 }
 
 /* ==========================================================================
-   页脚（参考 markdown.ren 首页 site-footer 深色风格）
+   页脚（参考 markdown.ren 布局：左品牌 + 右链接 + 底版权）
    深色背景 #2c3e50 + 浅灰文字 + 蓝色链接 hover
    ========================================================================== */
 #footer {
@@ -375,9 +375,12 @@ blockquote {
 }
 
 #footer-wrap {
+  position: relative;
   padding: 60px 20px 30px !important;
   color: #b3bdc7 !important;
-  text-align: center;
+  text-align: left;
+  max-width: 1400px;
+  margin: 0 auto;
 }
 
 #footer-wrap a {
@@ -390,37 +393,73 @@ blockquote {
   text-decoration: none !important;
 }
 
-/* 网站资讯分区（运行时间/访问量等）—— 位于版权文字上方 */
-#footer-wrap .footer_webinfo {
-  margin-bottom: 24px;
-  color: #8b97a3;
+/* ===== 上部：左品牌 + 右链接（flex 两栏） ===== */
+#footer-wrap .footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 32px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-/* 站点名/版权文字 —— 位于网站资讯下方，顶部加分隔线 */
-#footer-wrap .copyright,
-#footer-wrap .footer_custom_text {
-  margin-top: 24px;
-  padding-top: 24px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+#footer-wrap .footer-brand {
+  flex: 0 0 auto;
+  max-width: 320px;
+}
+
+#footer-wrap .footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+#footer-wrap .footer-logo i {
+  color: #2d9cdb;
+  font-size: 22px;
+}
+
+#footer-wrap .footer-tagline {
+  font-size: 14px;
+  color: #8b97a3;
+  line-height: 1.6;
+  margin: 0;
+}
+
+#footer-wrap .footer-links {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+#footer-wrap .footer-links a {
   color: #b3bdc7;
+  font-size: 15px;
+  transition: color 0.2s;
 }
 
-#footer-wrap .footer_webinfo .webinfo-item {
+#footer-wrap .footer-links a:hover {
+  color: #2d9cdb;
+}
+
+/* ===== 网站资讯（保留，居中） ===== */
+#footer-wrap .footer_webinfo {
+  margin: 32px 0 0;
   color: #8b97a3;
+  text-align: center;
 }
 
-/* 备案号图标等次要元素 */
-#footer-wrap .icp-icon {
-  vertical-align: text-bottom;
-}
-
-/* 页脚中的「网站资讯」：透明背景融入 footer-wrap 深色背景，
-   居中编排（浅灰标签 + 次级文字层次） */
 #footer-wrap .footer_webinfo .card-widget.card-webinfo {
   display: block;
   width: 100%;
   max-width: 100%;
-  margin: 12px auto 0;
+  margin: 0 auto;
   padding: 0;
   border: none;
   border-radius: 0;
@@ -443,7 +482,6 @@ blockquote {
   margin-right: 6px;
 }
 
-/* 统计项容器：横向排列（文章数 / 访客数 / 访问量 / 最后更新） */
 #footer-wrap .footer_webinfo .card-widget.card-webinfo .webinfo {
   display: flex;
   flex-wrap: wrap;
@@ -469,4 +507,50 @@ blockquote {
 #footer-wrap .footer_webinfo .card-widget.card-webinfo .webinfo-item .item-count {
   color: #b3bdc7;
   font-weight: 600;
+}
+
+/* ===== 底部：版权（居中） ===== */
+#footer-wrap .footer-bottom {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: center;
+  color: #8b97a3;
+  font-size: 14px;
+}
+
+#footer-wrap .footer-bottom p {
+  margin: 0;
+  color: #8b97a3;
+}
+
+#footer-wrap .footer_custom_text {
+  margin-top: 8px;
+  color: #8b97a3;
+  text-align: center;
+}
+
+/* 备案号图标等次要元素 */
+#footer-wrap .icp-icon {
+  vertical-align: text-bottom;
+}
+
+/* 兼容旧 .copyright（若仍存在）居中 */
+#footer-wrap .copyright {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: #b3bdc7;
+  text-align: center;
+}
+
+/* 窄屏：两栏堆叠为单列 */
+@media (max-width: 768px) {
+  #footer-wrap .footer-inner {
+    flex-direction: column;
+    gap: 24px;
+  }
+  #footer-wrap .footer-links {
+    gap: 18px;
+  }
 }
