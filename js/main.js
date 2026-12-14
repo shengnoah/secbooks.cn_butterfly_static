@@ -543,12 +543,12 @@ document.addEventListener('DOMContentLoaded', function () {
     scrollToTop: () => { // Back to top
       btf.scrollToDest(0, 500)
     },
-    hideAsideBtn: () => { // 单栏/双栏切换：在边栏已隐藏时，切换内容区是否铺满
+    hideAsideBtn: () => { // Hide aside
       const $htmlDom = document.documentElement.classList
-      $htmlDom.contains('aside-fullwidth')
-        ? saveToLocal.set('aside-fullwidth-status', 'normal', 2)
-        : saveToLocal.set('aside-fullwidth-status', 'full', 2)
-      $htmlDom.toggle('aside-fullwidth')
+      $htmlDom.contains('hide-aside')
+        ? saveToLocal.set('aside-status', 'show', 2)
+        : saveToLocal.set('aside-status', 'hide', 2)
+      $htmlDom.toggle('hide-aside')
     },
 
     runMobileToc: () => {

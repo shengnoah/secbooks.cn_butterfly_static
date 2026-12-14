@@ -1,31 +1,27 @@
 /**
- * 一键隐藏侧边栏（左右栏同时隐藏）
- * - 点击悬浮按钮切换 html.hide-aside 状态
- * - 隐藏后主内容区自动扩展（复用主题自带 hide-aside 布局规则）
+ * 一键隐藏侧边栏（左右栏同时隐藏，内容铺满）
+ * - 点击悬浮按钮切换 html.lua-hide-aside 状态
+ * - 使用独立 class，不依赖主题 hide-aside（该 class 被项目 common.styl 改造过，语义已变）
  * - 状态持久化到 localStorage
  */
 
-/* ===== 隐藏侧边栏时的布局（宽屏：复用主题 hide-aside 规则） ===== */
-/* 主题 aside.styl 已有：html.hide-aside .layout > .aside-content { display:none } 主内容占 80% */
-
-/* 窄屏下也要隐藏侧边栏（主题原规则只在 minWidth900 生效） */
-@media (max-width: 899px) {
-  html.hide-aside .layout > .aside-content {
-    display: none !important;
-  }
+/* ===== 隐藏侧边栏 + 内容铺满 ===== */
+html.lua-hide-aside .layout > .aside-content {
+  display: none !important;
 }
 
-/* ===== 单栏/双栏切换：边栏隐藏时内容铺满 ===== */
-/* 默认 hide-aside 状态下主内容为 80% 居中；加上 aside-fullwidth 后铺满 100% */
+/* 宽屏：内容铺满，不再 80% 居中 */
 @media (min-width: 900px) {
-  html.hide-aside.aside-fullwidth .layout {
+  html.lua-hide-aside .layout {
+    justify-content: center;
+
     > div:first-child {
       width: 100% !important;
-      max-width: 1400px; /* 避免超宽屏过宽，留个上限 */
+      max-width: 1400px;
+      flex: 1 1 100%;
     }
   }
 }
-/* 边栏未隐藏时，aside-fullwidth 不产生效果（内容保持原宽度） */
 
 /* ===== 悬浮按钮 ===== */
 #lua-hide-left-btn {
@@ -57,7 +53,7 @@
 }
 
 /* 激活态（侧边栏已隐藏）：按钮高亮 */
-html.hide-aside #lua-hide-left-btn {
+html.lua-hide-aside #lua-hide-left-btn {
   color: #fff;
   background: var(--dopamine-blue, #2d9cdb);
   border-color: var(--dopamine-blue, #2d9cdb);
