@@ -15,6 +15,18 @@
   }
 }
 
+/* ===== 单栏/双栏切换：边栏隐藏时内容铺满 ===== */
+/* 默认 hide-aside 状态下主内容为 80% 居中；加上 aside-fullwidth 后铺满 100% */
+@media (min-width: 900px) {
+  html.hide-aside.aside-fullwidth .layout {
+    > div:first-child {
+      width: 100% !important;
+      max-width: 1400px; /* 避免超宽屏过宽，留个上限 */
+    }
+  }
+}
+/* 边栏未隐藏时，aside-fullwidth 不产生效果（内容保持原宽度） */
+
 /* ===== 悬浮按钮 ===== */
 #lua-hide-left-btn {
   position: fixed;
